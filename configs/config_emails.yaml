@@ -1,0 +1,60 @@
+data:
+  train_path: "d:/XM/LXJ/emails.csv"
+  test_path: ""
+  text_col: "text"
+  label_col: "spam"
+  header_prefix: "header_"
+  cache_dir: "artifacts/data/cache"
+  standardized_path: "artifacts/data/standardized_train.csv"
+  stats_path: "artifacts/data/standardized_train_stats.json"
+  force_download: false
+  sources: []
+  test_size: 0.2
+  valid_size: 0.1
+  random_state: 42
+
+preprocess:
+  min_token_len: 2
+  max_text_len: 10000
+  normalize_repeated_chars: true
+
+vectorizer:
+  embedding_size: 120
+  window: 5
+  min_count: 2
+  sg: 1
+  epochs: 20
+  weighted_pooling: true
+  temporal_decay: 0.35
+  structure_strength: 0.25
+  structure_ngram: 2
+
+feature_selection:
+  variance_threshold: 0.0001
+  top_k_mi: 200
+  class_conditional_weight: 0.5
+  mi_weight: 0.5
+
+fusion:
+  header_scale: 1.0
+
+model:
+  penalties: ["l1", "l2"]
+  c_values: [0.2, 0.5, 1.0, 2.0]
+  class_weight: "balanced"
+  max_iter: 1200
+  threshold: 0.35
+  cv: 3
+  ensemble_top_n: 2
+  ensemble_temperature: 8.0
+
+eval:
+  output_dir: "artifacts/reports"
+  positive_label: 1
+
+inference:
+  model_dir: "artifacts/models"
+  default_threshold: 0.35
+
+visualization:
+  figure_dir: "artifacts/figures"
